@@ -39,6 +39,7 @@ public class CustomStringRequest extends StringRequest {
   private final String apiKey;
   private final String homeAssistantIngressSessionKey;
   private final String userAgent;
+  private final Map<String, String> additionalHeaders;
 
   public CustomStringRequest(
       int method,
@@ -52,6 +53,64 @@ public class CustomStringRequest extends StringRequest {
       @Nullable String userAgent,
       boolean noLoadingProgress,
       DownloadHelper.OnLoadingListener onLoadingListener
+  ) {
+    this(
+        method,
+        url,
+        apiKey,
+        homeAssistantIngressSessionKey,
+        listener,
+        errorListener,
+        timeoutSeconds,
+        tag,
+        userAgent,
+        noLoadingProgress,
+        onLoadingListener,
+        null
+    );
+  }
+
+  public CustomStringRequest(
+      int method,
+      String url,
+      String apiKey,
+      String homeAssistantIngressSessionKey,
+      Response.Listener<String> listener,
+      @Nullable Response.ErrorListener errorListener,
+      int timeoutSeconds,
+      String tag,
+      String userAgent,
+      @Nullable Map<String, String> additionalHeaders
+  ) {
+    this(
+        method,
+        url,
+        apiKey,
+        homeAssistantIngressSessionKey,
+        listener,
+        errorListener,
+        timeoutSeconds,
+        tag,
+        userAgent,
+        false,
+        null,
+        additionalHeaders
+    );
+  }
+
+  public CustomStringRequest(
+      int method,
+      String url,
+      String apiKey,
+      String homeAssistantIngressSessionKey,
+      Response.Listener<String> listener,
+      @Nullable Response.ErrorListener errorListener,
+      int timeoutSeconds,
+      String tag,
+      @Nullable String userAgent,
+      boolean noLoadingProgress,
+      DownloadHelper.OnLoadingListener onLoadingListener,
+      @Nullable Map<String, String> additionalHeaders
   ) {
     super(
         method,
@@ -79,6 +138,7 @@ public class CustomStringRequest extends StringRequest {
     this.apiKey = apiKey;
     this.homeAssistantIngressSessionKey = homeAssistantIngressSessionKey;
     this.userAgent = userAgent;
+    this.additionalHeaders = additionalHeaders;
     if (tag != null) {
       setTag(tag);
     }
@@ -190,6 +250,9 @@ public class CustomStringRequest extends StringRequest {
     }
     if (userAgent != null) {
       params.put("User-Agent", userAgent);
+    }
+    if (additionalHeaders != null) {
+      params.putAll(additionalHeaders);
     }
     return params.isEmpty() ? Collections.emptyMap() : params;
   }

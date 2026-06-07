@@ -124,6 +124,9 @@ public class SettingsCatBehaviorFragment extends BaseFragment {
       binding.switchDateKeyboardReverse.jumpDrawablesToCurrentState();
       binding.switchBarcodeAmount.jumpDrawablesToCurrentState();
       binding.switchOpenFoodFacts.jumpDrawablesToCurrentState();
+      binding.switchLookupUpcitemdb.jumpDrawablesToCurrentState();
+      binding.switchLookupBarcodeBuddy.jumpDrawablesToCurrentState();
+      binding.switchLookupGrocyServer.jumpDrawablesToCurrentState();
       binding.switchSpeedUpStart.jumpDrawablesToCurrentState();
     });
 

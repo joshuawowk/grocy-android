@@ -344,6 +344,10 @@
   <string name="msg_product_name_obf">Product name for barcode is from Open Beauty Facts.</string>
   <string name="msg_product_name_lookup_error">Barcode could not be looked up on Open Food Facts or Open Beauty Facts.</string>
   <string name="msg_product_name_lookup_empty">Barcode is not in Open Food Facts or Open Beauty Facts database.</string>
+  <string name="msg_product_name_upcitemdb">Product name for barcode is from UPC Item DB.</string>
+  <string name="msg_product_name_bbuddy">Product name for barcode is from the Barcode Buddy server.</string>
+  <string name="msg_product_name_grocy_server">Product name for barcode is from your Grocy server lookup.</string>
+  <string name="msg_product_name_lookup_none">Barcode could not be found in any enabled lookup source.</string>
   <string name="msg_off_option_deactivated">For automatic suggestion of a product name you can activate Open Food Facts look up in the settings.</string>
   <string name="msg_create_new_product_filled">Create new product \"%1$s\"</string>
   <string name="msg_create_new_product">Create new product</string>
@@ -1212,6 +1216,12 @@
   <string name="setting_language_not_available">English if translation is not available</string>
   <string name="setting_open_food_facts">Use Open Food Facts and Open Beauty Facts</string>
   <string name="setting_open_food_facts_description">Get info from barcodes</string>
+  <string name="setting_lookup_upcitemdb">Use UPC Item DB</string>
+  <string name="setting_lookup_upcitemdb_description">Look up unknown barcodes via UPCitemdb.com (mainly US products)</string>
+  <string name="setting_lookup_barcode_buddy">Use Barcode Buddy server</string>
+  <string name="setting_lookup_barcode_buddy_description">Look up unknown barcodes via the community Barcode Buddy server</string>
+  <string name="setting_lookup_grocy_server">Use Grocy server lookup</string>
+  <string name="setting_lookup_grocy_server_description">Fall back to your Grocy server\'s configured barcode lookup</string>
   <string name="setting_choose_barcode_scanner">Choose barcode scanner</string>
   <string name="setting_choose_barcode_scanner_description">For camera barcode scanning</string>
   <string name="setting_use_front_cam">Use front camera</string>

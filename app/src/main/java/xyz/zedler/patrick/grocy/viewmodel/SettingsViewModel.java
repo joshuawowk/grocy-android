@@ -251,6 +251,42 @@ public class SettingsViewModel extends BaseViewModel {
         .putBoolean(Constants.SETTINGS.BEHAVIOR.FOOD_FACTS, enabled).apply();
   }
 
+  public boolean getLookupUpcitemdbEnabled() {
+    return sharedPrefs.getBoolean(
+        BEHAVIOR.LOOKUP_UPCITEMDB,
+        SETTINGS_DEFAULT.BEHAVIOR.LOOKUP_UPCITEMDB
+    );
+  }
+
+  public void setLookupUpcitemdbEnabled(boolean enabled) {
+    sharedPrefs.edit()
+        .putBoolean(Constants.SETTINGS.BEHAVIOR.LOOKUP_UPCITEMDB, enabled).apply();
+  }
+
+  public boolean getLookupBarcodeBuddyServerEnabled() {
+    return sharedPrefs.getBoolean(
+        BEHAVIOR.LOOKUP_BARCODE_BUDDY_SERVER,
+        SETTINGS_DEFAULT.BEHAVIOR.LOOKUP_BARCODE_BUDDY_SERVER
+    );
+  }
+
+  public void setLookupBarcodeBuddyServerEnabled(boolean enabled) {
+    sharedPrefs.edit()
+        .putBoolean(Constants.SETTINGS.BEHAVIOR.LOOKUP_BARCODE_BUDDY_SERVER, enabled).apply();
+  }
+
+  public boolean getLookupGrocyServerEnabled() {
+    return sharedPrefs.getBoolean(
+        BEHAVIOR.LOOKUP_GROCY_SERVER,
+        SETTINGS_DEFAULT.BEHAVIOR.LOOKUP_GROCY_SERVER
+    );
+  }
+
+  public void setLookupGrocyServerEnabled(boolean enabled) {
+    sharedPrefs.edit()
+        .putBoolean(Constants.SETTINGS.BEHAVIOR.LOOKUP_GROCY_SERVER, enabled).apply();
+  }
+
   public boolean getShowMainMenuButtonEnabled() {
     return sharedPrefs.getBoolean(
         BEHAVIOR.SHOW_MAIN_MENU_BUTTON,

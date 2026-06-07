@@ -39,6 +39,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import java.lang.reflect.Type;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -256,6 +257,31 @@ public class DownloadHelper {
         timeoutSeconds,
         uuidHelper,
         userAgent
+    );
+    requestQueue.add(request);
+  }
+
+  // GET requests to third-party barcode lookup providers: no Grocy API key is sent,
+  // and optional extra request headers are supported (e.g. the Barcode Buddy
+  // federation server expects "uuid" and "barcode" headers).
+  public void getExternal(
+      String url,
+      OnStringResponseListener onResponse,
+      OnErrorListener onError,
+      String userAgent,
+      Map<String, String> additionalHeaders
+  ) {
+    CustomStringRequest request = new CustomStringRequest(
+        Request.Method.GET,
+        url,
+        null,
+        null,
+        onResponse::onResponse,
+        onError::onError,
+        timeoutSeconds,
+        uuidHelper,
+        userAgent,
+        additionalHeaders
     );
     requestQueue.add(request);
   }

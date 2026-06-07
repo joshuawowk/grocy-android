@@ -35,6 +35,7 @@ public final class Constants {
     public final static String HOME_ASSISTANT_LONG_LIVED_TOKEN = "home_assistant_long_lived_token";
     public final static String HOME_ASSISTANT_INGRESS_SESSION_KEY = "home_assistant_ingress_session_key";
     public final static String HOME_ASSISTANT_INGRESS_SESSION_KEY_TIME = "home_assistant_ingress_session_key_time";
+    public final static String BBUDDY_SERVER_UUID = "bbuddy_server_uuid";
     public final static String CURRENCY = "currency";
     public final static String ENERGY_UNIT = "energy_unit";
     public final static String ENERGY_UNIT_DEFAULT = "kcal";
@@ -167,6 +168,9 @@ public final class Constants {
       public final static String BEGINNER_MODE = "beginner_mode";
       public final static String HAPTIC = "haptic";
       public final static String FOOD_FACTS = "food_facts";
+      public final static String LOOKUP_UPCITEMDB = "lookup_upcitemdb";
+      public final static String LOOKUP_BARCODE_BUDDY_SERVER = "lookup_barcode_buddy_server";
+      public final static String LOOKUP_GROCY_SERVER = "lookup_grocy_server";
       public final static String SHOW_MAIN_MENU_BUTTON = "show_main_menu_button";
       public final static String EXPAND_BOTTOM_SHEETS = "expand_bottom_sheets";
       public final static String SPEED_UP_START = "speed_up_start";
@@ -272,6 +276,9 @@ public final class Constants {
       public final static boolean BEGINNER_MODE = true;
       public final static boolean HAPTIC = true;
       public final static boolean FOOD_FACTS = false;
+      public final static boolean LOOKUP_UPCITEMDB = true;
+      public final static boolean LOOKUP_BARCODE_BUDDY_SERVER = true;
+      public final static boolean LOOKUP_GROCY_SERVER = true;
       public final static boolean SHOW_MAIN_MENU_BUTTON = true;
       public final static boolean EXPAND_BOTTOM_SHEETS = false;
       public final static boolean SPEED_UP_START = false;

@@ -195,6 +195,15 @@ public class GrocyApi {
     return getUrl("/objects/" + entity + "/" + id);
   }
 
+  /**
+   * Returns the external barcode lookup URL for a barcode. This uses the server-side
+   * configured STOCK_BARCODE_LOOKUP_PLUGIN. add=false only looks the barcode up, it
+   * does not add a product to the database.
+   */
+  public String getStockBarcodeExternalLookup(String barcode) {
+    return getUrl("/stock/barcodes/external-lookup/" + barcode + "?add=false");
+  }
+
   // SYSTEM
 
   /**

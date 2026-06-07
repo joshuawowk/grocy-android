@@ -32,12 +32,18 @@ import java.util.HashMap;
 import java.util.List;
 import me.xdrop.fuzzywuzzy.FuzzySearch;
 import me.xdrop.fuzzywuzzy.model.BoundExtractedResult;
+import xyz.zedler.patrick.grocy.Constants;
 import xyz.zedler.patrick.grocy.R;
 import xyz.zedler.patrick.grocy.helper.DownloadHelper;
+import xyz.zedler.patrick.grocy.helper.DownloadHelper.OnErrorListener;
+import xyz.zedler.patrick.grocy.helper.DownloadHelper.OnObjectResponseListener;
+import xyz.zedler.patrick.grocy.model.BarcodeBuddyServerProduct;
 import xyz.zedler.patrick.grocy.model.Event;
+import xyz.zedler.patrick.grocy.model.GrocyExternalLookupProduct;
 import xyz.zedler.patrick.grocy.model.OpenBeautyFactsProduct;
 import xyz.zedler.patrick.grocy.model.OpenFoodFactsProduct;
 import xyz.zedler.patrick.grocy.model.PendingProduct;
+import xyz.zedler.patrick.grocy.model.UpcItemDbProduct;
 import xyz.zedler.patrick.grocy.model.Product;
 import xyz.zedler.patrick.grocy.repository.ChooseProductRepository;
 import xyz.zedler.patrick.grocy.util.PrefsUtil;
@@ -232,19 +238,99 @@ public class ChooseProductViewModel extends BaseViewModel {
                   nameFromOnlineSource = productName;
                   offHelpText.setValue(getString(R.string.msg_product_name_obf));
                 } else {
-                  offHelpText.setValue(getString(R.string.msg_product_name_lookup_empty));
-                  sendEvent(Event.FOCUS_INVALID_VIEWS);
+                  lookupExtraProviders(R.string.msg_product_name_lookup_empty);
                 }
               },
-              error1 -> {
-                offHelpText.setValue(getString(R.string.msg_product_name_lookup_error));
-                sendEvent(Event.FOCUS_INVALID_VIEWS);
-              }
+              error1 -> lookupExtraProviders(R.string.msg_product_name_lookup_error)
           )
       );
     } else if (!productNameFilled) {
       sendEvent(Event.FOCUS_INVALID_VIEWS);
     }
+  }
+
+  /**
+   * Functional interface for an extra (name-only) barcode lookup provider, used to
+   * build a settings-driven provider chain that runs after Open Food/Beauty Facts.
+   */
+  private interface ExtraLookupFn {
+    void lookup(
+        DownloadHelper dlHelper,
+        String barcode,
+        OnObjectResponseListener<String> successListener,
+        OnErrorListener errorListener
+    );
+  }
+
+  private static class ExtraLookupProvider {
+    final ExtraLookupFn fn;
+    final int helpTextRes;
+
+    ExtraLookupProvider(ExtraLookupFn fn, int helpTextRes) {
+      this.fn = fn;
+      this.helpTextRes = helpTextRes;
+    }
+  }
+
+  private List<ExtraLookupProvider> buildEnabledExtraProviders() {
+    List<ExtraLookupProvider> providers = new ArrayList<>();
+    if (sharedPrefs.getBoolean(
+        Constants.SETTINGS.BEHAVIOR.LOOKUP_UPCITEMDB,
+        Constants.SETTINGS_DEFAULT.BEHAVIOR.LOOKUP_UPCITEMDB)) {
+      providers.add(new ExtraLookupProvider(
+          UpcItemDbProduct::getProductName, R.string.msg_product_name_upcitemdb));
+    }
+    if (sharedPrefs.getBoolean(
+        Constants.SETTINGS.BEHAVIOR.LOOKUP_BARCODE_BUDDY_SERVER,
+        Constants.SETTINGS_DEFAULT.BEHAVIOR.LOOKUP_BARCODE_BUDDY_SERVER)) {
+      providers.add(new ExtraLookupProvider(
+          BarcodeBuddyServerProduct::getProductName, R.string.msg_product_name_bbuddy));
+    }
+    if (sharedPrefs.getBoolean(
+        Constants.SETTINGS.BEHAVIOR.LOOKUP_GROCY_SERVER,
+        Constants.SETTINGS_DEFAULT.BEHAVIOR.LOOKUP_GROCY_SERVER)) {
+      providers.add(new ExtraLookupProvider(
+          GrocyExternalLookupProduct::getProductName, R.string.msg_product_name_grocy_server));
+    }
+    return providers;
+  }
+
+  /**
+   * Runs the additional barcode lookup providers (after Open Food/Beauty Facts) in
+   * order until one resolves a product name. If none are enabled, shows the given
+   * fallback message; if all enabled providers fail, shows a generic "not found".
+   */
+  private void lookupExtraProviders(int fallbackMsgIfNoneEnabled) {
+    List<ExtraLookupProvider> providers = buildEnabledExtraProviders();
+    if (providers.isEmpty()) {
+      offHelpText.setValue(getString(fallbackMsgIfNoneEnabled));
+      sendEvent(Event.FOCUS_INVALID_VIEWS);
+      return;
+    }
+    runExtraProvider(providers, 0);
+  }
+
+  private void runExtraProvider(List<ExtraLookupProvider> providers, int index) {
+    if (index >= providers.size()) {
+      offHelpText.setValue(getString(R.string.msg_product_name_lookup_none));
+      sendEvent(Event.FOCUS_INVALID_VIEWS);
+      return;
+    }
+    ExtraLookupProvider provider = providers.get(index);
+    provider.fn.lookup(
+        dlHelper,
+        barcode,
+        name -> {
+          if (name != null && !name.trim().isEmpty()) {
+            productNameLive.setValue(name);
+            nameFromOnlineSource = name;
+            offHelpText.setValue(getString(provider.helpTextRes));
+          } else {
+            runExtraProvider(providers, index + 1);
+          }
+        },
+        error -> runExtraProvider(providers, index + 1)
+    );
   }
 
   public void createPendingProduct(ChooseProductRepository.CreatePendingProductListener listener) {
